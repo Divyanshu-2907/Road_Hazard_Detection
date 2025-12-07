@@ -1,0 +1,40 @@
+# AI/ML Dependencies
+torch>=2.0.0
+torchvision>=0.15.0
+ultralytics>=8.0.200
+opencv-python>=4.8.0
+numpy>=1.24.0
+Pillow>=10.0.0
+matplotlib>=3.7.0
+seaborn>=0.12.0
+scikit-learn>=1.3.0
+pandas>=2.0.0
+
+# TensorFlow for model conversion
+tensorflow>=2.13.0
+onnx>=1.14.0
+onnx2tf>=1.16.0
+
+# Privacy filtering
+easyocr>=1.7.0
+dlib>=19.24.0
+
+# Data processing
+albumentations>=1.3.0
+PyYAML>=6.0
+
+# Visualization and logging
+tensorboard>=2.13.0
+wandb>=0.15.0
+tqdm>=4.65.0
+
+# Development and testing
+pytest>=7.4.0
+pytest-cov>=4.1.0
+black>=23.7.0
+flake8>=6.0.0
+
+# API and deployment
+fastapi>=0.100.0
+uvicorn>=0.23.0
+requests>=2.31.0

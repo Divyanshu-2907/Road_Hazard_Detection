@@ -1,0 +1,195 @@
+# Road Hazard Detection Model Configuration
+# YOLOv8 Configuration for 5-class hazard detection
+
+# Model Configuration
+model:
+  name: 'yolov8n.pt'  # YOLOv8 nano for edge devices
+  img_size: 640
+  classes:
+    - 'pothole'
+    - 'speed_breaker'
+    - 'stalled_vehicle'
+    - 'debris'
+    - 'road_damage'
+
+# Training Configuration
+training:
+  epochs: 100
+  batch_size: 16
+  patience: 15  # Early stopping patience
+  save_period: 10  # Save checkpoint every N epochs
+  workers: 8
+  
+  # Optimizer settings
+  optimizer: 'AdamW'
+  lr0: 0.01  # Initial learning rate
+  lrf: 0.1   # Final learning rate (lr0 * lrf)
+  momentum: 0.937
+  weight_decay: 0.0005
+  
+  # Warmup settings
+  warmup_epochs: 3.0
+  warmup_momentum: 0.8
+  warmup_bias_lr: 0.1
+  
+  # Loss function weights
+  box: 7.5      # Box loss weight
+  cls: 0.5      # Classification loss weight
+  dfl: 1.5      # Distribution focal loss weight
+  pose: 12.0    # Pose loss weight (if applicable)
+  kobj: 1.0     # Keypoint objectness loss weight
+  
+  # Training hyperparameters
+  label_smoothing: 0.0
+  nbs: 64       # Nominal batch size
+  overlap_mask: true
+  mask_ratio: 4
+  dropout: 0.0
+  val: true     # Validate during training
+
+# Data Augmentation Configuration
+augmentation:
+  # HSV color space augmentation
+  hsv_h: 0.015  # Hue augmentation fraction
+  hsv_s: 0.7    # Saturation augmentation fraction
+  hsv_v: 0.4    # Value augmentation fraction
+  
+  # Geometric augmentation
+  degrees: 0.0      # Rotation degrees (disabled for road scenes)
+  translate: 0.1    # Translation fraction
+  scale: 0.5        # Scaling fraction
+  shear: 0.0        # Shear degrees (disabled)
+  perspective: 0.0  # Perspective transform (disabled)
+  
+  # Flip augmentation
+  flipud: 0.0  # Vertical flip probability (disabled for road scenes)
+  fliplr: 0.5  # Horizontal flip probability
+  
+  # Mosaic and mixup
+  mosaic: 1.0   # Mosaic augmentation probability
+  mixup: 0.0    # Mixup augmentation probability (disabled)
+  copy_paste: 0.0  # Copy-paste augmentation probability (disabled)
+
+# Path Configuration
+paths:
+  data: '../datasets/hazard_data.yaml'
+  project: '../models/runs'
+  name: 'hazard_detection'
+
+# Performance Targets
+targets:
+  map50: 0.85      # Target mAP@0.5
+  inference_ms: 100  # Target inference time (ms)
+  model_size_mb: 10  # Target model size (MB)
+  memory_mb: 500     # Target memory usage (MB)
+
+# Validation Configuration
+validation:
+  conf_threshold: 0.5  # Confidence threshold for validation
+  iou_threshold: 0.6   # IoU threshold for NMS
+  max_det: 300         # Maximum detections per image
+  save_plots: true     # Save validation plots
+  save_json: true      # Save validation results as JSON
+
+# Export Configuration
+export:
+  formats:
+    - 'onnx'     # ONNX format for interoperability
+    - 'tflite'   # TensorFlow Lite for mobile deployment
+  optimize: true    # Optimize for inference
+  half: true       # Use FP16 quantization
+  simplify: true   # Simplify ONNX model
+  dynamic: false   # Dynamic input shapes (disabled for mobile)
+
+# Class Information
+class_info:
+  pothole:
+    id: 0
+    description: "Potholes and road surface depressions"
+    severity_levels: [ "minor", "moderate", "severe" ]
+    detection_difficulty: "medium"
+
+  speed_breaker:
+    id: 1
+    description: "Speed bumps and speed breakers"
+    severity_levels: [ "low", "medium", "high" ]
+    detection_difficulty: "easy"
+
+  stalled_vehicle:
+    id: 2
+    description: "Stopped or broken down vehicles"
+    severity_levels: [ "blocking", "partial_blocking", "shoulder" ]
+    detection_difficulty: "medium"
+
+  debris:
+    id: 3
+    description: "Road debris and obstacles"
+    severity_levels: [ "small", "medium", "large" ]
+    detection_difficulty: "hard"
+
+  road_damage:
+    id: 4
+    description: "Cracks, wear, and road surface damage"
+    severity_levels: [ "minor", "moderate", "severe" ]
+    detection_difficulty: "hard"
+
+# Dataset Requirements
+dataset:
+  min_images_per_class: 100
+  recommended_images_per_class: 500
+  image_format: "JPG"
+  image_size: [ 640, 640 ]
+  annotation_format: "YOLO"
+  
+  # Data split ratios
+  train_ratio: 0.7
+  val_ratio: 0.2
+  test_ratio: 0.1
+  
+  # Quality requirements
+  min_resolution: [ 416, 416 ]
+  max_resolution: [ 1280, 1280 ]
+  min_bbox_size: 32  # Minimum bounding box size in pixels
+
+# Hardware Configuration
+hardware:
+  # Training hardware
+  preferred_gpu: "NVIDIA RTX 3080 or better"
+  min_vram: "8GB"
+  min_ram: "16GB"
+  
+  # Inference hardware
+  mobile_target: "Android 8.0+, iOS 13.0+"
+  edge_device: "Raspberry Pi 4, Jetson Nano"
+
+# Logging Configuration
+logging:
+  tensorboard: true
+  wandb: true
+  console_level: "INFO"
+  file_level: "DEBUG"
+  
+  # Metrics to track
+  metrics:
+    - "mAP50"
+    - "mAP50-95"
+    - "precision"
+    - "recall"
+    - "f1_score"
+    - "loss"
+    - "inference_time"
+    - "memory_usage"
+
+# Privacy Configuration
+privacy:
+  face_detection: true
+  license_plate_detection: true
+  blur_kernel_size: 51
+  detection_confidence: 0.5
+
+# Version Information
+version:
+  config_version: "1.0.0"
+  yolo_version: "8.0.200"
+  created_date: "2024-11-13"
+  last_modified: "2024-11-13"
